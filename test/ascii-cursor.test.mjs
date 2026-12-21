@@ -10,7 +10,7 @@ dom.window.matchMedia = () => ({ matches: false });
 const context = new Proxy({}, { get: (target, key) => (key in target ? target[key] : () => {}), set: (target, key, value) => ((target[key] = value), true) });
 dom.window.HTMLCanvasElement.prototype.getContext = () => context;
 
-await import('../public/pulsar/programs/ascii-cursor.js');
+await import('../public/pulsar/apps/ascii-cursor.js');
 
 const create = () => document.createElement('ascii-cursor');
 

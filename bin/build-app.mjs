@@ -12,7 +12,7 @@ if (!appName) {
   process.exit(1);
 }
 
-const appSrcDir = path.resolve('src/app', appName);
+const appSrcDir = path.resolve('src/domains', appName);
 const publicDir = path.resolve('public');
 
 if (!fs.existsSync(appSrcDir)) {
@@ -25,9 +25,11 @@ fs.rmSync(publicDir, { recursive: true, force: true });
 execSync('npx tsc', { stdio: 'inherit' });
 
 // Keep shared runtime modules, but expose only the selected app as app/boot.js.
-flattenCompiledApp(path.join(publicDir, 'pulsar', 'app'), appName);
+const compiledDomainsDir = path.join(publicDir, 'pulsar', 'domains');
+flattenCompiledApp(compiledDomainsDir, appName);
+fs.renameSync(compiledDomainsDir, path.join(publicDir, 'pulsar', 'app'));
 
-// 2. Copy all static files & folders from src/app/<app>/ into public/, skipping .ts/.tsx
+// 2. Copy all static files & folders from src/domains/<app>/ into public/, skipping .ts/.tsx
 fs.cpSync(appSrcDir, publicDir, {
   recursive: true,
   filter: (src) => !src.endsWith('.ts') && !src.endsWith('.tsx')

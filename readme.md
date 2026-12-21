@@ -13,8 +13,8 @@ The plan for what comes next is in [`roadmap.md`](roadmap.md).
 | `src/os/` | Kernel: decides what happens | Never imports a program |
 | `src/drivers/` | Input, visibility, media, resize, wake lock | Report only, no decisions |
 | `src/lib/` | Math and placement helpers | Depends on nothing |
-| `src/programs/` | Scenes and the cursor | Do the visible work |
-| `src/app/` | One folder per app | Configuration and page code |
+| `src/apps/` | Scenes and the cursor | Do the visible work |
+| `src/domains/` | One folder per app | Configuration and page code |
 
 | Kernel file | Job |
 | :--- | :--- |
@@ -40,14 +40,14 @@ pulsar/
 ├── readme.md                         # This file
 ├── test/                             # Node tests (jsdom)
 ├── public/                           # Generated build output (wiped & rebuilt per app)
-│   ├── index.html                    # Copied from the active src/app/<name>/index.html
+│   ├── index.html                    # Copied from the active src/domains/<name>/index.html
 │   ├── scenes/                       # Copied app partials (when used by the active app)
 │   └── pulsar/                         # Compiled native ES modules (.js, .d.ts, .js.map)
 └── src/
     ├── lib/                          # Pure shared math & placement helpers
     ├── os/                           # Kernel: lifecycle, attract-mode element, scheduler, assets
     ├── drivers/                      # Input, visibility, media, resize and wake lock
-    ├── programs/                     # Scenes and the <ascii-cursor> overlay
+    ├── apps/                         # Scenes and the <ascii-cursor> overlay
     └── app/                          # Isolated app targets (each with its own HTML + boot)
         ├── spaceface/                # Full light-theme verification & scene harness
         │   ├── index.html
@@ -78,7 +78,7 @@ pulsar/
    npm run start:app
    ```
 
-   **Another app** (`starter`, `barebone`, `demo`, `cursor`, ...): pass its folder name from `src/app/` to the build script, then serve:
+   **Another app** (`starter`, `barebone`, `demo`, `cursor`, ...): pass its folder name from `src/domains/` to the build script, then serve:
    ```bash
    node bin/build-app.mjs starter
    npm run serve
@@ -101,8 +101,8 @@ pulsar/
    ```
 
 ### Adding a New App
-1. Copy `src/app/starter/` to `src/app/<your-app>/`.
-2. Update the module script path in `src/app/<your-app>/index.html` to `./pulsar/app/<your-app>/boot.js`.
+1. Copy `src/domains/starter/` to `src/domains/<your-app>/`.
+2. Update the module script path in `src/domains/<your-app>/index.html` to `./pulsar/app/<your-app>/boot.js`.
 3. Add `"build:<your-app>"` and `"start:<your-app>"` scripts to `package.json`.
 
 ---
@@ -110,9 +110,9 @@ pulsar/
 ## Quick Start
 
 ```ts
-import '../../programs/ascii-cursor.js'; // only if the page has <ascii-cursor>
+import '../../apps/ascii-cursor.js'; // only if the page has <ascii-cursor>
 import { launch } from '../../os/launcher.js';
-import { DebugScene } from '../../programs/scenes/debug-scene.js';
+import { DebugScene } from '../../apps/scenes/debug-scene.js';
 
 launch({
   timeoutMs: 60000,
@@ -128,7 +128,7 @@ launch({
 
 ### Custom Stage Styling
 
-`<attract-mode>` clones `<template id="attract-mode-template">` into its Shadow DOM when present, and uses a transparent built-in stage otherwise. A custom template must contain a `<div id="stage" tabindex="-1">`, and style `:host` as hidden and `:host(.active)` as visible. See `src/app/starter/index.html`.
+`<attract-mode>` clones `<template id="attract-mode-template">` into its Shadow DOM when present, and uses a transparent built-in stage otherwise. A custom template must contain a `<div id="stage" tabindex="-1">`, and style `:host` as hidden and `:host(.active)` as visible. See `src/domains/starter/index.html`.
 
 ---
 
@@ -169,7 +169,7 @@ launch({
 
 ## `<ascii-cursor>` Element API
 
-A self-contained, Shadow DOM `<canvas>` pointer trail component (`src/programs/ascii-cursor.ts`) that renders organic, noise-modulated ASCII glyphs (`-`, `>`, `o`) on pointer movement and leaves the shared `FrameScheduler` loop once all cells decay.
+A self-contained, Shadow DOM `<canvas>` pointer trail component (`src/apps/ascii-cursor.ts`) that renders organic, noise-modulated ASCII glyphs (`-`, `>`, `o`) on pointer movement and leaves the shared `FrameScheduler` loop once all cells decay.
 
 ### Attributes & `configure(options)`
 
@@ -219,10 +219,10 @@ export interface AttractScene {
 
 ### Included Scene Modules & Helpers
 
-* **`DebugScene` (`src/programs/scenes/debug-scene.ts`)**: Displays live stage pixel dimensions, `devicePixelRatio`, aspect ratio, and active uptime on an optional grid background.
-* **`SlideshowScene` (`src/programs/scenes/slideshow-scene.ts`)**: GPU-composited Ken Burns photo slideshow using the Web Animations API and off-thread `loadImage()` decoding.
-* **`FloatingImagesScene` (`src/programs/scenes/floating-images-scene.ts`)**: Sub-pixel `translate3d` ambient physics scene with soft item-to-item steering repulsion over declarative HTML partials or templates.
-* **`PlaylistScene` (`src/programs/scenes/playlist-scene.ts`)**: Rotates scenes on a timer. `stepTimeoutMs` (default 5000) limits how long each later scene may take to mount.
-* **`SlidePlayerScene` (`src/programs/scenes/slide-player-scene.ts`)**: Autoplaying slides over markup from another scene.
-* **HTML Partial & Inline Template Loader (`src/programs/scenes/html-partial-scene.ts`)**: Loads external `.html` partials (`createHtmlPartialScene`) or inline `<template>` elements (`createInlineTemplateScene`) with Shadow DOM style isolation, relative URL rebasing, LRU caching, and asset preloading before fade-in. Relative URLs are rebased in `src`, `poster`, `data-src`, `srcset`, stylesheet links, `url(...)` and `@import "..."` in `<style>` blocks and inline `style` attributes, and SVG `<image>`/`<use>` references. Links (`<a href>`) are left alone, and `<script>` tags in a partial never run.
+* **`DebugScene` (`src/apps/scenes/debug-scene.ts`)**: Displays live stage pixel dimensions, `devicePixelRatio`, aspect ratio, and active uptime on an optional grid background.
+* **`SlideshowScene` (`src/apps/scenes/slideshow-scene.ts`)**: GPU-composited Ken Burns photo slideshow using the Web Animations API and off-thread `loadImage()` decoding.
+* **`FloatingImagesScene` (`src/apps/scenes/floating-images-scene.ts`)**: Sub-pixel `translate3d` ambient physics scene with soft item-to-item steering repulsion over declarative HTML partials or templates.
+* **`PlaylistScene` (`src/apps/scenes/playlist-scene.ts`)**: Rotates scenes on a timer. `stepTimeoutMs` (default 5000) limits how long each later scene may take to mount.
+* **`SlidePlayerScene` (`src/apps/scenes/slide-player-scene.ts`)**: Autoplaying slides over markup from another scene.
+* **HTML Partial & Inline Template Loader (`src/apps/scenes/html-partial-scene.ts`)**: Loads external `.html` partials (`createHtmlPartialScene`) or inline `<template>` elements (`createInlineTemplateScene`) with Shadow DOM style isolation, relative URL rebasing, LRU caching, and asset preloading before fade-in. Relative URLs are rebased in `src`, `poster`, `data-src`, `srcset`, stylesheet links, `url(...)` and `@import "..."` in `<style>` blocks and inline `style` attributes, and SVG `<image>`/`<use>` references. Links (`<a href>`) are left alone, and `<script>` tags in a partial never run.
 * **Async Image Helper (`loadImage(src, signal?)` in `src/os/assets.ts`, re-exported by `attract-mode.ts`)**: Downloads and off-thread decodes (`img.decode()`) images while honoring `AbortSignal` cancellation.

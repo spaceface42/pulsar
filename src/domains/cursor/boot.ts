@@ -1,5 +1,5 @@
-import '../../programs/ascii-cursor.js';
-import type { AsciiCursor } from '../../programs/ascii-cursor.js';
+import '../../apps/ascii-cursor.js';
+import type { AsciiCursor } from '../../apps/ascii-cursor.js';
 
 // Resolve existing <ascii-cursor> or create and append one if missing
 const cursor: AsciiCursor = (() => {

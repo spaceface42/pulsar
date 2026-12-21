@@ -4,9 +4,9 @@
 console.log('boot spaceface');
 
 import { launch } from '../../os/launcher.js';
-import { createHtmlPartialScene } from '../../programs/scenes/html-partial-scene.js';
-import { FloatingImagesScene } from '../../programs/scenes/floating-images-scene.js';
-import '../../programs/html-partial.js';
+import { createHtmlPartialScene } from '../../apps/scenes/html-partial-scene.js';
+import { FloatingImagesScene } from '../../apps/scenes/floating-images-scene.js';
+import '../../apps/html-partial.js';
 
 const appPage = document.getElementById('app') as HTMLElement | null;
 

@@ -18,7 +18,7 @@ globalThis.fetch = async (url) => {
 };
 
 const { loadPartialHtml } = await import('../public/pulsar/os/partial-loader.js');
-await import('../public/pulsar/programs/html-partial.js');
+await import('../public/pulsar/apps/html-partial.js');
 
 const tick = () => new Promise((resolve) => setTimeout(resolve, 20));
 const add = (src, extra = '') => {

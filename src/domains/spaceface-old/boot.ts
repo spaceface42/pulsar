@@ -1,9 +1,9 @@
 // boot spaceface
-// import '../../programs/ascii-cursor.js';
+// import '../../apps/ascii-cursor.js';
 import { launch } from '../../os/launcher.js';
 import { bindControls } from './controls.js';
 import { element, showStandby } from './page.js';
-import { scenes } from './programs.js';
+import { scenes } from './apps.js';
 
 // launch configures an existing cursor, so make sure there is one
 if (!document.querySelector('ascii-cursor')) {

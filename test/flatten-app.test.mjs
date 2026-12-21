@@ -58,8 +58,8 @@ function compiledTree() {
   ].join('\n'));
   write(pulsar, 'app/a/ui/lib/local.js', "export const local = 'local';\n");
   write(pulsar, 'app/a/boot.d.ts', "export declare const x: typeof import('../../os/launcher.js').launcher;\n");
-  write(pulsar, 'app/a/boot.js.map', JSON.stringify({ version: 3, sources: ['../../../../src/app/a/boot.ts'] }));
-  write(pulsar, 'app/a/ui/helper.js.map', JSON.stringify({ version: 3, sources: ['../../../../../src/app/a/ui/helper.ts'] }));
+  write(pulsar, 'app/a/boot.js.map', JSON.stringify({ version: 3, sources: ['../../../../src/domains/a/boot.ts'] }));
+  write(pulsar, 'app/a/ui/helper.js.map', JSON.stringify({ version: 3, sources: ['../../../../../src/domains/a/ui/helper.ts'] }));
   write(pulsar, 'app/b/boot.js', "export const other = true;\n");
   return { root, apps: path.join(pulsar, 'app') };
 }
@@ -96,11 +96,11 @@ test('source maps point at the source from their new location', () => {
   flattenCompiledApp(apps, 'a');
 
   const boot = JSON.parse(fs.readFileSync(path.join(apps, 'boot.js.map'), 'utf8'));
-  assert.deepEqual(boot.sources, ['../../../src/app/a/boot.ts']);
-  assert.equal(path.resolve(apps, boot.sources[0]), path.join(root, 'src', 'app', 'a', 'boot.ts'));
+  assert.deepEqual(boot.sources, ['../../../src/domains/a/boot.ts']);
+  assert.equal(path.resolve(apps, boot.sources[0]), path.join(root, 'src', 'domains', 'a', 'boot.ts'));
 
   const helper = JSON.parse(fs.readFileSync(path.join(apps, 'ui', 'helper.js.map'), 'utf8'));
-  assert.deepEqual(helper.sources, ['../../../../src/app/a/ui/helper.ts']);
+  assert.deepEqual(helper.sources, ['../../../../src/domains/a/ui/helper.ts']);
   fs.rmSync(root, { recursive: true, force: true });
 });
 

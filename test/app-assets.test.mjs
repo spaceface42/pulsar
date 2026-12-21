@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 
-const APPS_DIR = path.resolve('src/app');
+const APPS_DIR = path.resolve('src/domains');
 const SKIPPED = /^(?:[a-z][a-z0-9+.-]*:|\/\/|\/|#|\{)/i;
 // Audio is kept out of the repository on purpose (.gitignore)
 const NOT_IN_REPO = /\.(?:mp3|ogg|wav|m4a)$/i;

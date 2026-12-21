@@ -1,5 +1,5 @@
 import { launch } from '../../os/launcher.js';
-import { createHtmlPartialScene } from '../../programs/scenes/html-partial-scene.js';
+import { createHtmlPartialScene } from '../../apps/scenes/html-partial-scene.js';
 
 const page = document.getElementById('app');
 

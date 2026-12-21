@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 /**
- * tsc compiles src/ to <public>/pulsar/{os,programs,drivers,lib,app/<name>}.
+ * tsc compiles src/ to <public>/pulsar/{os,apps,drivers,lib,domains/<name>}.
  * Flattening keeps the shared runtime and moves the selected app up one
  * level, so the page loads ./pulsar/app/boot.js whatever the app is called.
  * Imports and source maps that pointed out of the app are rewritten for the

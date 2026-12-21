@@ -1,12 +1,12 @@
 /** The scenes this app offers, keyed by the values of #scene-select */
 import { loadImage, type AttractScene } from '../../os/attract-mode.js';
-import { DebugScene } from '../../programs/scenes/debug-scene.js';
-import { FloatingImagesScene } from '../../programs/scenes/floating-images-scene.js';
+import { DebugScene } from '../../apps/scenes/debug-scene.js';
+import { FloatingImagesScene } from '../../apps/scenes/floating-images-scene.js';
 import {
   createHtmlPartialScene,
   createInlineTemplateScene
-} from '../../programs/scenes/html-partial-scene.js';
-import { SlideshowScene } from '../../programs/scenes/slideshow-scene.js';
+} from '../../apps/scenes/html-partial-scene.js';
+import { SlideshowScene } from '../../apps/scenes/slideshow-scene.js';
 import { setStatus } from './page.js';
 
 // 1. Debug scene plugin

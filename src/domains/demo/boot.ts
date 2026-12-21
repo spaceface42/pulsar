@@ -1,11 +1,11 @@
 // boot demo
 // 
 import { launch } from '../../os/launcher.js';
-import { createHtmlPartialScene } from '../../programs/scenes/html-partial-scene.js';
-import { SlidePlayerScene } from '../../programs/scenes/slide-player-scene.js';
-import { FloatingImagesScene } from '../../programs/scenes/floating-images-scene.js';
-import { createAudioPlayer } from '../../programs/audio-player/audio-player.js';
-import '../../programs/html-partial.js';
+import { createHtmlPartialScene } from '../../apps/scenes/html-partial-scene.js';
+import { SlidePlayerScene } from '../../apps/scenes/slide-player-scene.js';
+import { FloatingImagesScene } from '../../apps/scenes/floating-images-scene.js';
+import { createAudioPlayer } from '../../apps/audio-player/audio-player.js';
+import '../../apps/html-partial.js';
 
 const appPage = document.getElementById('app') as HTMLElement | null;
 const slideshowHost = document.getElementById('slideshow') as HTMLElement | null;

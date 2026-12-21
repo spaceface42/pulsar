@@ -1,17 +1,17 @@
-Then treat it as a tiny operating system in the browser: a kernel that owns the rules, and programs that only do their own job. Your os/ folder already points that way.
+Then treat it as a tiny operating system in the browser: a kernel that owns the rules, and apps that only do their own job. Your os/ folder already points that way.
 
 src/
   os/        kernel, lifecycle, scheduler, events, assets
   drivers/   input, visibility, media, wake lock
-  programs/  scenes and the cursor
+  apps/      scenes and the cursor
   site/      pages and configuration
 
 The rules matter more than the folders:
 
-Imports point one way. Programs may use os/, but os/ never imports a program.
+Imports point one way. Apps may use os/, but os/ never imports an app.
 One state machine. Lifecycle changes go through a single transition function, replacing the mix of isActive, CSS classes and counters that made bug 2 possible.
 Drivers only report. They say "user active" or "tab hidden", and the kernel decides what happens.
-Programs get what they need when mounted: the stage, an abort signal, the scheduler. No reaching for globals.
+Apps get what they need when mounted: the stage, an abort signal, the scheduler. No reaching for globals.
 A crash stays contained. A failing scene is logged, unmounted and replaced, and the site keeps running.
 The state machine is tested without a browser.
 
@@ -62,16 +62,16 @@ No framework.
   into master before starting. If it isn't, stop and tell me.
 
 ## Rules
-- Programs may use os/; os/ never imports a program.
+- Apps may use os/; os/ never imports an app.
 - All lifecycle changes go through transition().
 - Drivers only report; the kernel decides.
-- Programs receive the stage, an AbortSignal and the scheduler when mounted,
+- Apps receive the stage, an AbortSignal and the scheduler when mounted,
   and add nothing to the stage after abort.
 - A failing program must not break the site or leave a blank screen.
 - Add a feature only when a page or scene needs it now.
 
-## Step 4: programs
-- Move scenes and the ASCII cursor into src/programs/.
+## Step 4: apps
+- Move scenes and the ASCII cursor into src/apps/.
 - Delete the unused repulsion copy and duplicate helpers.
 - Run all animation on FrameScheduler.
 - Report playlist failures to the kernel; skip broken images in HTML partials.

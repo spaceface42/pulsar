@@ -15,10 +15,10 @@ window.HTMLMediaElement.prototype.pause = () => {};
 window.HTMLMediaElement.prototype.load = () => {};
 
 // Serve the real skin, so the test notices if its data attributes change
-const skin = fs.readFileSync(new URL('../src/app/demo/ui/audio-player.html', import.meta.url), 'utf8');
+const skin = fs.readFileSync(new URL('../src/domains/demo/ui/audio-player.html', import.meta.url), 'utf8');
 globalThis.fetch = async () => ({ ok: true, text: async () => skin });
 
-const { createAudioPlayer } = await import('../public/pulsar/programs/audio-player/audio-player.js');
+const { createAudioPlayer } = await import('../public/pulsar/apps/audio-player/audio-player.js');
 const stage = document.getElementById('stage');
 const shown = () =>
   [...stage.querySelectorAll('button')].filter((b) => !b.hidden).map((b) => b.textContent);

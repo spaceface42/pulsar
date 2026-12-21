@@ -262,7 +262,7 @@ test('attract:start waits for a pending wake lock so wakeLockAcquired is accurat
 
 test('a failure on a timed playlist change closes attract mode', async (t) => {
   t.mock.method(console, 'error', () => {});
-  const { PlaylistScene } = await import('../public/pulsar/programs/scenes/playlist-scene.js');
+  const { PlaylistScene } = await import('../public/pulsar/apps/scenes/playlist-scene.js');
   const { el, events } = setup(t);
   el.setScene(
     new PlaylistScene({
@@ -288,7 +288,7 @@ test('a failure on a timed playlist change closes attract mode', async (t) => {
 test('a partial skips broken images', async (t) => {
   t.mock.method(console, 'warn', () => {});
   const { createInlineTemplateScene } = await import(
-    '../public/pulsar/programs/scenes/html-partial-scene.js'
+    '../public/pulsar/apps/scenes/html-partial-scene.js'
   );
   const origComplete = Object.getOwnPropertyDescriptor(window.HTMLImageElement.prototype, 'complete');
   const origDecode = window.HTMLImageElement.prototype.decode;
@@ -323,7 +323,7 @@ test('a partial skips broken images', async (t) => {
 
 test('a hung scene on a timed playlist change closes attract mode', async (t) => {
   t.mock.method(console, 'error', () => {});
-  const { PlaylistScene } = await import('../public/pulsar/programs/scenes/playlist-scene.js');
+  const { PlaylistScene } = await import('../public/pulsar/apps/scenes/playlist-scene.js');
   const { el, events } = setup(t);
   el.setScene(
     new PlaylistScene({
@@ -348,7 +348,7 @@ test('a hung scene on a timed playlist change closes attract mode', async (t) =>
 test('a page slideshow pauses during standby and continues after it', async (t) => {
   const { launch } = await import('../public/pulsar/os/launcher.js');
   const { SlidePlayerScene } = await import(
-    '../public/pulsar/programs/scenes/slide-player-scene.js'
+    '../public/pulsar/apps/scenes/slide-player-scene.js'
   );
   const box = document.createElement('div');
   document.body.append(box);

@@ -6,7 +6,7 @@
 			"path": "src"
 		},
 				},		{
-			"path": "src/app/spaceface"
+			"path": "src/domains/spaceface"
 		}
 	],
 	"settings": {}

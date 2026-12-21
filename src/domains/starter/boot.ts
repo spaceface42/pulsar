@@ -1,6 +1,6 @@
 import { launch } from '../../os/launcher.js';
-import { FloatingImagesScene } from '../../programs/scenes/floating-images-scene.js';
-import { createHtmlPartialScene } from '../../programs/scenes/html-partial-scene.js';
+import { FloatingImagesScene } from '../../apps/scenes/floating-images-scene.js';
+import { createHtmlPartialScene } from '../../apps/scenes/html-partial-scene.js';
 
 const appRoot = document.getElementById('app');
 

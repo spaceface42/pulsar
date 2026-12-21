@@ -7,7 +7,7 @@ for (const key of ['window', 'document', 'HTMLElement', 'DOMException', 'AbortCo
   globalThis[key] = dom.window[key];
 }
 
-const { PlaylistScene } = await import('../public/pulsar/programs/scenes/playlist-scene.js');
+const { PlaylistScene } = await import('../public/pulsar/apps/scenes/playlist-scene.js');
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 

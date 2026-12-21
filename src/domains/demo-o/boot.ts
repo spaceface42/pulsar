@@ -1,9 +1,9 @@
 import { launch } from '../../os/launcher.js';
-import { createHtmlPartialScene } from '../../programs/scenes/html-partial-scene.js';
-import { SlidePlayerScene } from '../../programs/scenes/slide-player-scene.js';
+import { createHtmlPartialScene } from '../../apps/scenes/html-partial-scene.js';
+import { SlidePlayerScene } from '../../apps/scenes/slide-player-scene.js';
 
-import { createAudioPlayer } from '../../programs/audio-player/audio-player.js';
-import '../../programs/html-partial.js';
+import { createAudioPlayer } from '../../apps/audio-player/audio-player.js';
+import '../../apps/html-partial.js';
 
 
 const page = document.getElementById('app')!;
@@ -19,7 +19,7 @@ slideshow.mount(box, new AbortController().signal).catch((error: unknown) => {
   box.textContent = 'The slideshow could not be loaded.';
 });
 
-// The audio player, also on the page. Put your MP3 files in src/app/demo/audio/
+// The audio player, also on the page. Put your MP3 files in src/domains/demo/audio/
 const playerHost = document.getElementById('player');
 if (playerHost) {
   const player = createAudioPlayer({

@@ -1,4 +1,4 @@
-/** The contracts shared by the kernel, programs and apps. */
+/** The contracts shared by the kernel, apps and domains. */
 export interface AttractScene {
   /** reportError tells the kernel about a failure that happens after mounting */
   mount(
